@@ -1,0 +1,8 @@
+<animation-list xmlns:android="http://schemas.android.com/apk/res/android" android:oneshot="false">
+    <item android:drawable="@drawable/tappy_normal" android:duration="900"/>
+    <item android:drawable="@drawable/tappy_tail_flick" android:duration="220"/>
+    <item android:drawable="@drawable/tappy_normal" android:duration="220"/>
+    <item android:drawable="@drawable/tappy_tail_flick" android:duration="220"/>
+    <item android:drawable="@drawable/tappy_normal" android:duration="700"/>
+    <item android:drawable="@drawable/tappy_blink" android:duration="160"/>
+</animation-list>

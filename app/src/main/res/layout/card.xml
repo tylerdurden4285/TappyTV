@@ -1,0 +1,25 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="166dp" android:layout_height="wrap_content" android:orientation="vertical"
+    android:focusable="true" android:clickable="true" android:longClickable="true">
+    <FrameLayout android:layout_width="match_parent" android:layout_height="100dp" android:duplicateParentState="true"
+        android:padding="3.5dp" android:background="@drawable/ring">
+        <FrameLayout android:id="@+id/tile" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/tile">
+            <TextView android:id="@+id/initials" android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center"
+                android:paddingHorizontal="12dp" android:maxLines="2" android:ellipsize="end"
+                android:textSize="15sp" android:fontFamily="sans-serif-medium" android:textColor="@color/muted"/>
+            <ImageView android:id="@+id/logo" android:layout_width="match_parent" android:layout_height="match_parent"
+                android:layout_marginHorizontal="26dp" android:layout_marginVertical="20dp" android:scaleType="fitCenter"/>
+        </FrameLayout>
+    </FrameLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal"
+        android:paddingHorizontal="5dp" android:paddingTop="5dp">
+        <TextView android:id="@+id/title" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:singleLine="true" android:ellipsize="end" android:textSize="13sp" android:fontFamily="sans-serif-medium" android:textColor="@color/text"/>
+        <TextView android:id="@+id/star" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="★"
+            android:layout_marginStart="6dp" android:textSize="12sp" android:textColor="@color/accent"/>
+    </LinearLayout>
+    <TextView android:id="@+id/info" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingHorizontal="5dp"
+        android:singleLine="true" android:ellipsize="end" android:textSize="11sp" android:textColor="@color/muted"/>
+    <TextView android:id="@+id/now" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingHorizontal="5dp"
+        android:singleLine="true" android:ellipsize="end" android:textSize="11sp" android:textColor="@color/text"/>
+</LinearLayout>

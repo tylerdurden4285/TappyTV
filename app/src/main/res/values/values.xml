@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">TappyTV</string>
+    <color name="bg">#17100C</color>
+    <color name="surface">#2A1E17</color>
+    <color name="text">#FFF5E9</color>
+    <color name="muted">#B3A294</color>
+    <color name="accent">#F38C3E</color>
+    <color name="ink">#2B1D16</color>
+    <style name="TappyTV" parent="android:Theme.Material.NoActionBar.Fullscreen">
+        <item name="android:windowBackground">@color/bg</item>
+        <item name="android:colorAccent">@color/accent</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:defaultFocusHighlightEnabled">false</item>
+    </style>
+</resources>

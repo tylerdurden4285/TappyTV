@@ -1,0 +1,30 @@
+TappyTV
+Copyright (C) 2027 tylerdurden4285
+Licensed under the GNU General Public License, version 3 (GPL-3.0.txt). It comes with no warranty.
+Source code: https://github.com/tylerdurden4285/TappyTV
+
+The app contains these works by other people:
+
+FFmpeg decoder for AndroidX Media3, org.jellyfin.media3:media3-ffmpeg-decoder 1.9.0+1
+  Copyright the Jellyfin contributors. GNU General Public License, version 3 (GPL-3.0.txt).
+  Source and build script: https://github.com/jellyfin/jellyfin-androidx-media/tree/v1.9.0%2B1
+  It is built from:
+    FFmpeg, release/6.0, commit 37c90f55d8b6c3948c79449b04755527b4ae1351
+      Copyright the FFmpeg developers. GNU Lesser General Public License, version 2.1 or later.
+      https://github.com/FFmpeg/FFmpeg/tree/37c90f55d8b6c3948c79449b04755527b4ae1351
+    AndroidX Media3, commit 7cc1056f840ce226598d3b990d4a6f7cd17e2831
+      Copyright The Android Open Source Project. Apache License 2.0 (Apache-2.0.txt).
+      https://github.com/androidx/media/tree/7cc1056f840ce226598d3b990d4a6f7cd17e2831
+  A copy of this source, without the Media3 demos and test media, is attached to each TappyTV release, beside the app.
+
+AndroidX (Media3 1.9.0, Leanback 1.0.0 and the AndroidX libraries they use)
+  Copyright The Android Open Source Project. Apache License 2.0 (Apache-2.0.txt).
+
+Kotlin standard library and coroutines
+  Copyright JetBrains s.r.o. and contributors. Apache License 2.0 (Apache-2.0.txt).
+
+Guava
+  Copyright The Guava Authors. Apache License 2.0 (Apache-2.0.txt).
+
+Glide 4.16.0
+  Copyright Google, Inc. and others. BSD, part MIT and Apache License 2.0 (Glide.txt).
