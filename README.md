@@ -174,7 +174,7 @@ Uninstall it like any other app, in the TV's settings. Your lists and favorites 
 Tell the people who look after that list. For a problem with the app itself, [open an issue here](https://github.com/tylerdurden4285/TappyTV/issues).
 
 ## License
-Copyright (C) 2027 tylerdurden4285. The code is under the [GNU General Public License v3.0](LICENSE) and comes with no warranty. The app includes the FFmpeg decoder built by [Jellyfin](https://github.com/jellyfin/jellyfin-androidx-media/tree/v1.9.0%2B1), also GPL-3.0, and its source is attached to each release. The other libraries and their licenses are in [THIRD_PARTY_NOTICES.txt](licenses/THIRD_PARTY_NOTICES.txt).
+Copyright (C) 2027 tylerdurden4285. The code is under the [GNU General Public License v3.0](LICENSE) and comes with no warranty. The app includes the FFmpeg decoder built by [Jellyfin](https://github.com/jellyfin/jellyfin-androidx-media/tree/v1.9.0%2B1), also GPL-3.0, and [its source code is here](https://github.com/tylerdurden4285/TappyTV/releases/download/v1.5.0/ffmpeg-decoder-1.9.0%2B1-source.tar.xz). The other libraries and their licenses are in [THIRD_PARTY_NOTICES.txt](licenses/THIRD_PARTY_NOTICES.txt).
 
 Tappy the cat (`art/` and the pictures made from it) is not covered by the GPL. Please use your own mascot in a changed version.
 

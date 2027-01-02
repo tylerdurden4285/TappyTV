@@ -15,7 +15,8 @@ FFmpeg decoder for AndroidX Media3, org.jellyfin.media3:media3-ffmpeg-decoder 1.
     AndroidX Media3, commit 7cc1056f840ce226598d3b990d4a6f7cd17e2831
       Copyright The Android Open Source Project. Apache License 2.0 (Apache-2.0.txt).
       https://github.com/androidx/media/tree/7cc1056f840ce226598d3b990d4a6f7cd17e2831
-  A copy of this source, without the Media3 demos and test media, is attached to each TappyTV release, beside the app.
+  A copy of this source, without the Media3 demos and test media, is here:
+  https://github.com/tylerdurden4285/TappyTV/releases/download/v1.5.0/ffmpeg-decoder-1.9.0%2B1-source.tar.xz
 
 AndroidX (Media3 1.9.0, Leanback 1.0.0 and the AndroidX libraries they use)
   Copyright The Android Open Source Project. Apache License 2.0 (Apache-2.0.txt).
