@@ -25,7 +25,7 @@ You need a TV box with Android 8 or newer.
 
 **From a USB stick:** copy the APK to the stick, plug it into the TV and open it with a file manager app.
 
-**With `adb`:** `adb install TappyTV-1.5.0.apk`
+**With `adb`:** `adb install TappyTV-1.5.1.apk`
 
 Then open TappyTV from the TV's app list and [add a channel list](#add-channels).
 

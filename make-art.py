@@ -3,7 +3,9 @@ from PIL import Image,ImageDraw
 import os
 HERE=os.path.dirname(os.path.abspath(__file__)); ART=os.path.join(HERE,'art/'); OUT=os.path.join(HERE,'app/src/main/res/drawable-nodpi/')
 cat=lambda pose,k:(lambda i:i.resize((i.width*k,i.height*k),0))(Image.open(f'{ART}tappy-{pose}.png'))
-for p in('normal','blink','shocked','tail-flick'): cat(p,12).save(OUT+'tappy_'+p.replace('-','_')+'.png')
+# talking is the normal face with the shocked mouth, which is the two rows under the nose
+t=Image.open(ART+'tappy-normal.png');t.paste(Image.open(ART+'tappy-shocked.png').crop((4,13,16,15)),(4,13));t.save(ART+'tappy-talk.png')
+for p in('normal','blink','shocked','tail-flick','talk'): cat(p,12).save(OUT+'tappy_'+p.replace('-','_')+'.png')
 ORANGE=(243,140,62);DARK=(43,29,22);PAPER=(255,245,233)
 i=Image.new('RGBA',(512,512),(0,0,0,0));ImageDraw.Draw(i).rounded_rectangle((0,0,511,511),110,fill=PAPER);c=cat('normal',17);i.paste(c,(66,512-c.height-40),c);i.save(OUT+'icon.png')
 # the sheet's own lettering: 5 x 6 squares, with V added in the same hand

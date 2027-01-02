@@ -81,8 +81,8 @@
             </LinearLayout>
         </LinearLayout>
         <LinearLayout android:layout_width="300dp" android:layout_height="wrap_content" android:layout_marginStart="44dp" android:orientation="vertical">
-            <ImageView android:layout_width="69dp" android:layout_height="66dp" android:src="@drawable/tappy_normal"/>
-            <TextView android:id="@+id/help" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:textSize="14sp" android:lineSpacingExtra="4dp" android:textColor="@color/muted"/>
+            <ImageView android:id="@+id/speaker" android:layout_width="69dp" android:layout_height="66dp" android:src="@drawable/tappy_normal"/>
+            <com.td.tappytv.Speech android:id="@+id/help" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:paddingHorizontal="15dp" android:paddingTop="21dp" android:paddingBottom="14dp" android:fontFamily="@font/tappy" android:includeFontPadding="false" android:textSize="15dp" android:lineSpacingExtra="4.5dp" android:textColor="@color/text"/>
         </LinearLayout>
     </LinearLayout>
 

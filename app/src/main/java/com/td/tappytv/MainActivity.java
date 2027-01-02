@@ -63,7 +63,8 @@ public final class MainActivity extends Activity implements Tuner.Screen {
     private View browse, watch, panel, bar, waiting, emptyBox, settings, form, save, remove;
     private ImageView cat;
     private VerticalGridView railList, grid, panelList, lists;
-    private TextView heading, total, clear, quality, country, empty, message, now, stats, panelTitle, notice, emptyButton, settingsTitle, help, formError;
+    private TextView heading, total, clear, quality, country, empty, message, now, stats, panelTitle, notice, emptyButton, settingsTitle, formError;
+    private Speech help;
     private EditText query, panelQuery, listUrl, listName;
     private List<String> groups = new ArrayList<>();
     private List<Rows.Row> countries = new ArrayList<>();
@@ -100,7 +101,7 @@ public final class MainActivity extends Activity implements Tuner.Screen {
         now = findViewById(R.id.now); stats = findViewById(R.id.stats); panelTitle = findViewById(R.id.panelTitle); notice = findViewById(R.id.notice);
         query = findViewById(R.id.query); panelQuery = findViewById(R.id.panelQuery); video = findViewById(R.id.video);
         settings = findViewById(R.id.settings); form = findViewById(R.id.form); save = findViewById(R.id.save); remove = findViewById(R.id.remove);
-        emptyButton = findViewById(R.id.emptyButton); settingsTitle = findViewById(R.id.settingsTitle); help = findViewById(R.id.help);
+        emptyButton = findViewById(R.id.emptyButton); settingsTitle = findViewById(R.id.settingsTitle); help = findViewById(R.id.help); help.from(findViewById(R.id.speaker));
         formError = findViewById(R.id.formError); listUrl = findViewById(R.id.listUrl); listName = findViewById(R.id.listName); lists = findViewById(R.id.lists);
 
         float dp = getResources().getDisplayMetrics().density;
@@ -511,18 +512,20 @@ public final class MainActivity extends Activity implements Tuner.Screen {
     // ---- The settings page: the channel lists
 
     private static final String EVERY = "*every", ADD = "*add";
-    private static final String HELP = "TappyTV only plays lists you add. Please use lists you have the right to watch where you live.\n\n"
-        + "New to this? iptv-org is a well-known community list of publicly available streams. It has no link to TappyTV. Read about it first:\ngithub.com/iptv-org/iptv\n\nIts address is:\niptv-org.github.io/iptv/index.m3u";
+    private static final String HELP = "I only play the lists you add. Please use ones you have the right to watch where you live.\n\n"
+        + "New to this? Have a look at iptv-org, a well-known community list of publicly available streams. It has no link to me, so read about it first:\ngithub.com/iptv-org/iptv\n\nIts address is:\niptv-org.github.io/iptv/index.m3u";
 
     private void openSettings() {
         listsChanged = false;
         browse.setVisibility(View.GONE);
         settings.setVisibility(View.VISIBLE);
         closeForm();
+        help.again();
     }
 
     private void closeSettings() {
         settings.setVisibility(View.GONE);
+        help.hush();
         browse.setVisibility(View.VISIBLE);
         if (listsChanged) {
             loading = false;
@@ -544,7 +547,7 @@ public final class MainActivity extends Activity implements Tuner.Screen {
         }
         rows.add(new Rows.Row(ADD, "Add a list", ""));
         listRows.show(rows, "");
-        if (form.getVisibility() != View.VISIBLE) help.setText(store.sources.isEmpty() ? HELP : "OK turns a list on or off.\nHold OK to change or remove it.\n\n" + HELP);
+        if (form.getVisibility() != View.VISIBLE) help.say(store.sources.isEmpty() ? "Hi, I'm Tappy! " + HELP : "Press OK to turn a list on or off. Hold OK to change or remove it.\n\n" + HELP);
     }
 
     private Source find(String id) {
@@ -579,7 +582,7 @@ public final class MainActivity extends Activity implements Tuner.Screen {
         listUrl.setText(s == null ? "" : s.url);
         listName.setText(s == null ? "" : s.name);
         formError.setText("");
-        help.setText("Type the address of an M3U channel list. You can leave out https://, but type http:// when your list needs it.\n\nThe address of iptv-org, if you chose that list:\niptv-org.github.io/iptv/index.m3u");
+        help.say("Type the address of an M3U channel list for me. You can leave out https://, but type http:// if your list needs it.\n\nDid you choose iptv-org? Its address is:\niptv-org.github.io/iptv/index.m3u");
         remove.setVisibility(s == null ? View.GONE : View.VISIBLE);
         lists.setVisibility(View.GONE);
         form.setVisibility(View.VISIBLE);

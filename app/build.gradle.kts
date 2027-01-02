@@ -18,8 +18,8 @@ android {
         applicationId = "com.td.tappytv"
         minSdk = 26
         targetSdk = 34
-        versionCode = 6
-        versionName = "1.5.0"
+        versionCode = 7
+        versionName = "1.5.1"
         buildConfigField("String", "STARTER_URL", starter("starter.url"))
         buildConfigField("String", "STARTER_NAME", starter("starter.name"))
         ndk { abiFilters += listOf("armeabi-v7a", "arm64-v8a", "x86_64") }
