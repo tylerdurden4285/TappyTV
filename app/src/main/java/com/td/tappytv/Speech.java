@@ -9,13 +9,18 @@ import android.graphics.drawable.Animatable;
 import android.text.SpannableString;
 import android.text.Spanned;
 import android.text.style.ForegroundColorSpan;
+import android.text.style.TypefaceSpan;
 import android.util.AttributeSet;
 import android.widget.ImageView;
 import android.widget.TextView;
 
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
 /** A speech box from an old video game: Tappy's words type out while his mouth moves. */
 public final class Speech extends TextView {
     private static final int LETTER = 24, BREATH = 260;     // milliseconds after a letter, and after a sentence
+    static final Pattern LINK = Pattern.compile("https?://|[\\w-]+(\\.[\\w-]+)+/[\\w./-]*\\w");
     private final Paint paint = new Paint();
     private final int line, border, fill;
     private ImageView cat;
@@ -63,9 +68,11 @@ public final class Speech extends TextView {
         postDelayed(next, stop ? BREATH : LETTER);
     }
 
-    /** Words still to come are already there but invisible, so lines never jump. */
+    /** Web addresses are in the plain font, which is easier to copy from a TV. Words still to come are already there but invisible, so lines never jump. */
     private void show() {
         SpannableString text = new SpannableString(words);
+        Matcher link = LINK.matcher(words);
+        while (link.find()) text.setSpan(new TypefaceSpan("sans-serif"), link.start(), link.end(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         if (said < words.length()) text.setSpan(new ForegroundColorSpan(Color.TRANSPARENT), said, words.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         setText(text);
     }

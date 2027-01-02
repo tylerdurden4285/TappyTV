@@ -205,8 +205,15 @@ final class Tuner implements Player.Listener {
     }
 
     private void locked() {
-        String land = channel.country.isEmpty() ? "its own country" : Cards.country(channel.country);
-        fail("This channel looks locked to " + land + ".\nPlease try another channel.");
+        String land = channel.country.isEmpty() ? "" : Cards.country(channel.country);
+        fail("This channel looks locked to " + (land.isEmpty() ? "its own country" : land) + ".\nPlease use " + vpn(land) + " or try another channel.");
+    }
+
+    /** "a Canada VPN", "an India VPN", but "a United States VPN". */
+    static String vpn(String land) {
+        if (land.isEmpty()) return "a VPN";
+        boolean an = "AEIO".indexOf(land.charAt(0)) >= 0;
+        return (an ? "an " : "a ") + land + " VPN";
     }
 
     private void fail(String reason) {

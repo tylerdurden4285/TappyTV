@@ -25,7 +25,7 @@ You need a TV box with Android 8 or newer.
 
 **From a USB stick:** copy the APK to the stick, plug it into the TV and open it with a file manager app.
 
-**With `adb`:** `adb install TappyTV-1.5.1.apk`
+**With `adb`:** `adb install TappyTV-1.5.2.apk`
 
 Then open TappyTV from the TV's app list and [add a channel list](#add-channels).
 
@@ -96,7 +96,7 @@ Channels with TV guide data show "Now:" and the show's name. This works when you
 | What you see | What to do |
 |---|---|
 | The picture stops often | The source is sending too slowly. Try another channel, or another copy of the same one. |
-| "This channel looks locked to…" | The channel only answers in that country. |
+| "This channel looks locked to…" | The channel only answers in that country. Use a VPN for that country or try another channel. |
 | "This channel is not answering" | Press OK to try again. Many public channels come and go. |
 | A channel disappeared | It failed on three separate days and moved to **Not answering** at the bottom of the menu. It returns when it answers again. |
 | "No channels loaded" | Check the internet connection, then press **Try again**. |
@@ -144,7 +144,7 @@ TappyTV is a player, like a web browser for TV streams. What you may watch depen
 Yes. Give each list a name, and turn on all of them or only a few. A stream that is in two lists shows once.
 
 **Why does a channel say it is locked to a country?**<br>
-Its owner only shows it there. Please try another channel.
+Its owner only shows it there. Please use a VPN for that country or try another channel.
 
 **Why does a channel stop, or not play at all?**<br>
 Most often the channel's own server is slow or has gone away. TappyTV keeps up to 30 seconds ready, which covers short gaps. It cannot speed up a server that sends too slowly. Try another channel, or another copy of the same one.
