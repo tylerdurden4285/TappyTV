@@ -14,121 +14,57 @@
 <meta property="og:image" content="https://tylerdurden4285.github.io/TappyTV/home.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="tappy.png">
-<style>
-:root { color-scheme: dark; --bg: #17100C; --surface: #2A1E17; --text: #FFF5E9; --muted: #B3A294; --accent: #F38C3E; --ink: #2B1D16; }
-* { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--text); font: 1.125rem/1.55 system-ui, Roboto, "Noto Sans", sans-serif; }
-main, header, footer { width: min(70rem, 100% - 2.5rem); margin-inline: auto; }
-header { display: flex; justify-content: space-between; align-items: center; padding-block: 1.25rem; }
-.name { display: flex; align-items: center; gap: .75rem; }
-.name img { width: 46px; height: 44px; }
-.pixel { image-rendering: pixelated; }
-h1 { font-size: clamp(2.1rem, 6vw, 3.6rem); line-height: 1.08; letter-spacing: -.02em; margin: 2.5rem 0 1rem; max-width: 17ch; text-wrap: balance; }
-h2 { font-size: clamp(1.5rem, 3.5vw, 2rem); line-height: 1.2; margin: 0 0 .5rem; }
-p { max-width: 60ch; margin: 0 0 1rem; color: var(--muted); }
-a { color: var(--accent); }
-a:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; border-radius: 6px; }
-.button { display: inline-block; background: var(--accent); color: var(--ink); font-weight: 700; text-decoration: none; padding: .85rem 1.5rem; border-radius: 999px; }
-.button:hover { background: var(--text); }
-.get { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; margin: 1.5rem 0 2.5rem; color: var(--muted); }
-.zoom { display: block; cursor: zoom-in; }
-figure { margin: 0; }
-figcaption { margin-top: .4rem; font-size: .9rem; color: var(--muted); }
-dialog figcaption { position: absolute; left: .6rem; top: .6rem; margin: 0; padding: .3rem .7rem; border-radius: 1rem; background: rgb(0 0 0 / .75); color: #fff; }
-dialog { padding: 0; border: 0; background: none; max-width: 96vw; max-height: 96dvh; }
-dialog::backdrop { background: rgb(0 0 0 / .85); }
-dialog img { display: block; max-width: 96vw; max-height: 96dvh; width: auto; height: auto; border-radius: 10px; }
-dialog button { position: absolute; top: .6rem; right: .6rem; width: 2.75rem; height: 2.75rem; border: 0; border-radius: 50%; background: var(--accent); color: var(--ink); font: 700 1.5rem/1 system-ui, sans-serif; cursor: pointer; }
-.shot { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--surface); }
-section { margin-top: clamp(3.5rem, 9vw, 6rem); }
-.pair { display: grid; gap: 1.5rem; }
-@media (min-width: 48rem) { .pair { grid-template-columns: 1fr 1fr; } }
-ol { padding-left: 1.3rem; max-width: 60ch; }
-li { margin-bottom: .5rem; }
-code { background: var(--surface); padding: .1em .4em; border-radius: 6px; overflow-wrap: anywhere; font-size: .92em; }
-details { max-width: 46rem; border-bottom: 1px solid var(--surface); }
-summary { padding: .9rem .2rem; font-weight: 600; cursor: pointer; }
-summary:hover { color: var(--accent); }
-summary:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; border-radius: 6px; }
-details p { padding-inline: .2rem; }
-footer { margin-top: 5rem; padding-block: 2rem; border-top: 1px solid var(--surface); font-size: 1rem; }
-</style>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="demo/demo.css">
 </head>
 <body>
 <header>
   <div class="name"><img class="pixel" src="tappy.png" width="276" height="264" alt=""><img src="wordmark.png" style="width:123px;height:18px" width="246" height="36" alt="TappyTV"></div>
-  <a href="https://github.com/tylerdurden4285/TappyTV">GitHub</a>
+  <nav><a href="technical.html">Technical guide</a> <a href="https://github.com/tylerdurden4285/TappyTV">GitHub</a></nav>
 </header>
 <main>
-  <h1>Your channel lists, and a cat.</h1>
-  <p>TappyTV is a small, free IPTV player for Android TV boxes. Add the channel lists you want, and watch. There is no account, no ads and no tracking.</p>
+  <h1>Watch IPTV on your TV. Simply.</h1>
+  <p class="lead">TappyTV is a small, free app for Android TV. No account, no ads, no tracking. You add the channels, and there is a cat.</p>
   <div class="get">
-    <a class="button" href="https://github.com/tylerdurden4285/TappyTV/releases/download/v1.5.2/TappyTV-1.5.2.apk">Download the APK</a>
-    <span>Version 1.5.2, 9.7 MB, Android 8 or newer</span>
+    <a class="button" href="https://github.com/tylerdurden4285/TappyTV/releases/download/v1.5.3/TappyTV-1.5.3.apk">Download the APK</a>
+    <span>Version 1.5.3, 9.7 MB, Android 8 or newer</span>
   </div>
-  <figure><a class="zoom" href="home.png"><img class="shot" src="home.png" width="1280" height="687" fetchpriority="high" alt="The TappyTV home screen, with a menu on the left and channels in a grid"></a><figcaption>Demo channels</figcaption></figure>
 
-  <section>
-    <h2>You choose the channels</h2>
-    <p>TappyTV comes without channels. Add one list or several, name them, and turn each one on or off. Use lists you have the right to watch where you live.</p>
-    <figure><a class="zoom" href="lists.png"><img class="shot" src="lists.png" width="1280" height="687" loading="lazy" alt="The channel lists page, with lists turned on and off"></a><figcaption>Demo channels</figcaption></figure>
-  </section>
-
-  <section>
-    <h2>A bigger buffer</h2>
-    <p>TappyTV stores up to 30 seconds ahead, so a short network hiccup does not stop the picture. The bar shows how many seconds are ready.</p>
-    <figure><a class="zoom" href="watching.jpg"><img class="shot" src="watching.jpg" width="1280" height="720" loading="lazy" alt="A demo channel playing, with its name, show, quality and buffer in a bar at the bottom"></a><figcaption>Demo channels</figcaption></figure>
-  </section>
-
-  <section>
-    <h2>One country at a time</h2>
-    <p>Type a few letters to pick a country. The list and the counts then cover that country only, until you press Clear.</p>
-    <div class="pair">
-      <figure><a class="zoom" href="country.png"><img class="shot" src="country.png" width="1280" height="687" loading="lazy" alt="The country search, with jap typed and Japan found"></a><figcaption>Demo channels</figcaption></figure>
-      <figure><a class="zoom" href="filtered.png"><img class="shot" src="filtered.png" width="1280" height="687" loading="lazy" alt="The channel list showing only Japanese channels"></a><figcaption>Demo channels</figcaption></figure>
+  <section id="try">
+    <h2>Try it here</h2>
+    <p>Click or tap a channel, or use the arrow keys, Enter and Escape.</p>
+    <div id="tv" class="tv"><img class="shot" src="home.png" width="1280" height="687" alt="The TappyTV home screen, with a menu on the left and demo channels in a grid"></div>
+    <p class="under">Demo channels</p>
+    <div id="remote" class="remote" hidden>
+      <div class="pad">
+        <span></span><button data-key="ArrowUp" aria-label="Up">▲</button><span></span>
+        <button data-key="ArrowLeft" aria-label="Left">◀</button><button class="ok" data-key="ok">OK</button><button data-key="ArrowRight" aria-label="Right">▶</button>
+        <span></span><button data-key="ArrowDown" aria-label="Down">▼</button><span></span>
+      </div>
+      <div><button class="back" data-key="back">Back</button></div>
+      <p>Hold OK on a channel to make it a favorite.</p>
     </div>
   </section>
 
-  <section id="install">
-    <h2>Install it on your TV</h2>
-    <ol>
-      <li>Install the free Downloader app from the TV's app store.</li>
-      <li>In it, open <code>tylerdurden4285.github.io/TappyTV</code> and press Download the APK.</li>
-      <li>If the TV asks, allow Downloader to install apps, then press Install.</li>
-      <li>Open TappyTV and add a channel list. <a href="https://github.com/tylerdurden4285/TappyTV#add-channels">The guide shows how</a>.</li>
+  <section id="start">
+    <h2>Get started</h2>
+    <ol class="steps">
+      <li><b>Step 1</b><p>Install the TappyTV app on your TV. (<a href="technical.html#install">how?</a>)</p></li>
+      <li><b>Step 2</b><p>Open the settings and add the address of your channel list. (<a href="technical.html#add-channels">how?</a>)</p></li>
     </ol>
-    <p>The <a href="https://github.com/tylerdurden4285/TappyTV#readme">guide on GitHub</a> covers USB sticks, remote buttons, common problems and privacy.</p>
+    <p>That is all. Pick a channel and press OK.</p>
   </section>
+
   <section id="faq">
     <h2>Questions</h2>
-    <details><summary>Is TappyTV free?</summary><p>Yes. There is no paid version, no trial and no ads. The code is open, so anyone can read or change it.</p></details>
-    <details><summary>Does it come with channels?</summary><p>No. You add the channel lists you want. The <a href="https://github.com/tylerdurden4285/TappyTV#add-channels">guide</a> shows how.</p></details>
-    <details><summary>Is it legal?</summary><p>TappyTV is a player, like a web browser for TV streams. What you may watch depends on the list you add and the rules where you live. Please use lists you have the right to watch.</p></details>
-    <details><summary>Can I add more than one list?</summary><p>Yes. Give each list a name, and turn on all of them or only a few. A stream that is in two lists shows once.</p></details>
-    <details><summary>Why does a channel say it is locked to a country?</summary><p>Its owner only shows it there. Please use a VPN for that country or try another channel.</p></details>
-    <details><summary>Why does a channel stop, or not play at all?</summary><p>Most often the channel's own server is slow or has gone away. TappyTV keeps up to 30 seconds ready, which covers short gaps. It cannot speed up a server that sends too slowly. Try another channel, or another copy of the same one.</p></details>
-    <details><summary>How much internet data does it use?</summary><p>It depends on the channel. A 1080p channel often uses about 2 to 3 GB an hour. The weekly channel check is small, because it reads short text files and never video.</p></details>
-    <details><summary>Will the weekly check slow my TV down?</summary><p>It is built not to. It looks at a few channels at a time in the background, and it pauses while anything is playing.</p></details>
-    <details><summary>Can it record, or show a full TV guide?</summary><p>No. It shows what is on now for the channels that have guide data, and nothing more. Small is the point.</p></details>
-    <details><summary>Does it work on a Fire TV, a phone or a tablet?</summary><p>It is made for Android TV and a remote control. It has not been tried on a Fire TV. It can be installed on a phone, but it was not designed for touch.</p></details>
-    <details><summary>Why does my TV warn me about installing it?</summary><p>Android warns about every app that does not come from its own store. Download TappyTV only from this project's GitHub page.</p></details>
-    <details><summary>How do I update it?</summary><p>TappyTV does not update itself. Download the new APK and install it over the old one. Your lists and favorites stay. Version 1.4.0 had no lists of its own, so add one after updating from it.</p></details>
-    <details><summary>How do I remove it?</summary><p>Uninstall it like any other app, in the TV's settings. Your lists and favorites are removed with it.</p></details>
-    <details><summary>A channel is missing or wrong. Who do I tell?</summary><p>Tell the people who look after that list. For a problem with the app itself, <a href="https://github.com/tylerdurden4285/TappyTV/issues">open an issue here</a>.</p></details>
+    <details><summary>Is it free?</summary><p>Yes. There is no paid version, no trial and no ads. The code is open, so anyone can read or change it.</p></details>
+    <details><summary>Does it come with channels?</summary><p>No. You add the channel lists you want. Please use lists you have the right to watch where you live. <a href="technical.html#which-list-should-i-use">Which list should I use?</a></p></details>
+    <details><summary>Will it work on my TV?</summary><p>It is made for TVs and TV boxes with Android 8 or newer. It has not been tried on a Fire TV.</p></details>
+    <details><summary>A channel does not play. What now?</summary><p>Try another channel first. Many public channels come and go, and some only play in their own country. <a href="technical.html#problems">More help</a></p></details>
+    <p style="margin-top:1.5rem">The <a href="technical.html">technical guide</a> has everything else: remote buttons, privacy, updates and building it yourself.</p>
   </section>
 </main>
-<footer><p>TappyTV is free software under the GPL-3.0. It hosts no video, comes with no channels, and is not affiliated with any channel list. The channels in the pictures are made up. The video is <a href="https://peach.blender.org">Big Buck Bunny</a>, © 2008 Blender Foundation, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</p></footer>
-<dialog id="big" closedby="any" aria-label="Screenshot, demo channels"><figure><img src="home.png" alt=""><figcaption>Demo channels</figcaption></figure><form method="dialog"><button aria-label="Close">×</button></form></dialog>
-<script>
-const big = document.getElementById('big');
-for (const a of document.querySelectorAll('.zoom')) a.addEventListener('click', e => {
-  if (!big.showModal || e.ctrlKey || e.metaKey || e.shiftKey) return;
-  e.preventDefault();
-  const from = a.querySelector('img'), to = big.querySelector('img');
-  to.src = from.src; to.alt = from.alt;
-  big.showModal();
-});
-big.addEventListener('click', e => { if (e.target === big) big.close(); });
-</script>
+<footer><p>TappyTV is free software under the GPL-3.0. It hosts no video, comes with no channels, and is not affiliated with any channel list. The channels in the demo and the pictures are made up. The video is <a href="https://peach.blender.org">Big Buck Bunny</a>, © 2008 Blender Foundation, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, cut into short loops.</p></footer>
+<script src="demo/demo.js"></script>
 </body>
 </html>

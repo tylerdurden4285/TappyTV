@@ -60,8 +60,8 @@ public final class MainActivity extends Activity implements Tuner.Screen {
     private int load;                                     // the newest load; an older one that ends late is ignored
     private Source editing;
 
-    private View browse, watch, panel, bar, waiting, emptyBox, settings, form, save, remove;
-    private ImageView cat;
+    private View cog, browse, watch, panel, bar, waiting, emptyBox, settings, form, save, remove;
+    private ImageView cat, emptyCat;
     private VerticalGridView railList, grid, panelList, lists;
     private TextView heading, total, clear, quality, country, empty, message, now, stats, panelTitle, notice, emptyButton, settingsTitle, formError;
     private Speech help;
@@ -95,6 +95,7 @@ public final class MainActivity extends Activity implements Tuner.Screen {
         health = new Health(this);
         Checker.schedule(this);
         browse = findViewById(R.id.browse); watch = findViewById(R.id.watch); panel = findViewById(R.id.panel); bar = findViewById(R.id.bar);
+        cog = findViewById(R.id.cog); emptyCat = findViewById(R.id.emptyCat);
         waiting = findViewById(R.id.waiting); cat = findViewById(R.id.cat); emptyBox = findViewById(R.id.emptyBox); railList = findViewById(R.id.rail); grid = findViewById(R.id.grid);
         panelList = findViewById(R.id.panelList); heading = findViewById(R.id.heading); total = findViewById(R.id.total); clear = findViewById(R.id.clear);
         quality = findViewById(R.id.quality); country = findViewById(R.id.country); empty = findViewById(R.id.empty); message = findViewById(R.id.message);
@@ -173,7 +174,7 @@ public final class MainActivity extends Activity implements Tuner.Screen {
             if (!cards.channels.isEmpty()) grid.requestFocus();
             return true;
         });
-        findViewById(R.id.cog).setOnClickListener(v -> openSettings());
+        cog.setOnClickListener(v -> openSettings());
         listRows = new Rows(null, (r, p) -> listClicked(r.id));
         listRows.held = (r, p) -> { if (find(r.id) != null) edit(find(r.id)); };
         lists.setAdapter(listRows);
@@ -211,7 +212,13 @@ public final class MainActivity extends Activity implements Tuner.Screen {
             return;
         }
         loading = true;
-        say("Loading channels…");
+        say("");
+        alone(true);
+        cog.setVisibility(View.INVISIBLE);
+        emptyCat.setImageResource(R.drawable.tappy_waiting);
+        if (emptyCat.getDrawable() instanceof Animatable) ((Animatable) emptyCat.getDrawable()).start();
+        handler.removeCallbacks(slow);
+        handler.postDelayed(slow, 8_000);
         worker.execute(() -> {
             List<Source> missing = new ArrayList<>();
             for (Source s : from) if (!store.has(s)) missing.add(s);
@@ -228,6 +235,29 @@ public final class MainActivity extends Activity implements Tuner.Screen {
             for (Source s : from) if (store.has(s) && store.isOld(s)) fetch(s);       // used the next time the app opens
             if (!ready.isEmpty()) freshGuide(from, ready);
             Process.setThreadPriority(Process.THREAD_PRIORITY_DEFAULT);               // the pool uses this thread again
+        });
+    }
+
+    /** A list that takes long must not lock the viewer out of the settings. */
+    private final Runnable slow = () -> {
+        if (!loading) return;
+        say("Still loading channels…");
+        cog.setVisibility(View.VISIBLE);
+        if (browse.isShown()) cog.requestFocus();
+    };
+
+    /** With nothing to list, Tappy sits in the middle of the whole screen, under the logo only. */
+    private void alone(boolean alone) {
+        for (View v : new View[]{railList, grid, findViewById(R.id.top)}) v.setVisibility(alone ? View.INVISIBLE : View.VISIBLE);
+        emptyBox.post(() -> {
+            View area = (View) emptyBox.getParent();
+            int[] screen = new int[2], at = new int[2];
+            browse.getLocationInWindow(screen);
+            area.getLocationInWindow(at);
+            float x = at[0] + (area.getWidth() + emptyBox.getPaddingLeft() - emptyBox.getPaddingRight()) / 2f;
+            float y = at[1] + (area.getHeight() + emptyBox.getPaddingTop() - emptyBox.getPaddingBottom()) / 2f;
+            emptyBox.setTranslationX(alone ? screen[0] + browse.getWidth() / 2f - x : 0);
+            emptyBox.setTranslationY(alone ? screen[1] + browse.getHeight() / 2f - y : 0);
         });
     }
 
@@ -286,6 +316,10 @@ public final class MainActivity extends Activity implements Tuner.Screen {
         loading = false;
         boolean first = all.isEmpty();
         all = channels;
+        handler.removeCallbacks(slow);
+        cog.setVisibility(View.VISIBLE);
+        emptyCat.setImageResource(R.drawable.tappy_normal);
+        alone(all.isEmpty());
         byName.clear();
         Map<String, Integer> sizes = new HashMap<>();
         for (Channel c : all) {
@@ -425,6 +459,7 @@ public final class MainActivity extends Activity implements Tuner.Screen {
 
     private void say(String text) {
         empty.setText(text);
+        empty.setVisibility(text.isEmpty() ? View.GONE : View.VISIBLE);
         emptyButton.setVisibility(View.GONE);
         emptyBox.setVisibility(View.VISIBLE);
     }

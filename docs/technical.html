@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TappyTV technical guide</title>
+<meta name="description" content="How to install TappyTV, add channel lists, use the remote, fix problems and build it yourself.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#17100C">
+<meta property="og:type" content="website">
+<meta property="og:title" content="TappyTV technical guide">
+<meta property="og:description" content="Your own channel lists, and a cat. No account, no ads, no tracking.">
+<meta property="og:url" content="https://tylerdurden4285.github.io/TappyTV/technical.html">
+<meta property="og:image" content="https://tylerdurden4285.github.io/TappyTV/home.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="tappy.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="name" href="./"><img class="pixel" src="tappy.png" width="276" height="264" alt=""><img src="wordmark.png" style="width:123px;height:18px" width="246" height="36" alt="TappyTV"></a>
+  <a href="https://github.com/tylerdurden4285/TappyTV">GitHub</a>
+</header>
+<main class="guide">
+<h1 id="tappytv-technical-guide">TappyTV technical guide</h1>
+<p>The short version is in the <a href="./">start page</a>. This page has the details.</p>
+<p><a href="#install">Install</a> · <a href="#add-channels">Add channels</a> · <a href="#how-to-use-it">How to use it</a> · <a href="#remote-buttons">Remote buttons</a> · <a href="#problems">Problems</a> · <a href="#privacy">Privacy</a> · <a href="#build">Build</a> · <a href="#faq">FAQ</a> · <a href="#license">License</a></p>
+<h2 id="install">Install</h2>
+<p>You need a TV box with Android 8 or newer.</p>
+<p><strong>On the TV, no computer needed</strong></p>
+<ol>
+<li>Install the free <strong>Downloader</strong> app from the TV's app store.</li>
+<li>In it, open <code>tylerdurden4285.github.io/TappyTV</code> and press <strong>Download the APK</strong>.</li>
+<li>If the TV asks, allow Downloader to install apps, then press <strong>Install</strong>.</li>
+</ol>
+<p><strong>From a USB stick:</strong> copy the APK to the stick, plug it into the TV and open it with a file manager app.</p>
+<p><strong>With <code>adb</code>:</strong> <code>adb install TappyTV-1.5.3.apk</code></p>
+<p>Then open TappyTV from the TV's app list and <a href="#add-channels">add a channel list</a>.</p>
+<h2 id="add-channels">Add channels</h2>
+<p>TappyTV plays M3U channel lists, the common format for IPTV.</p>
+<ol>
+<li>Press OK on <strong>Add a channel list</strong>. Later, the small cog beside the TappyTV name opens the same page.</li>
+<li>Choose <strong>Add a list</strong> and type its address. You can leave out <code>https://</code>.</li>
+<li>Give it a name you will recognise, then press <strong>Save</strong>.</li>
+<li>Press Back to see the channels. A large list can take up to a minute.</li>
+</ol>
+<figure><a class="zoom" href="lists.png"><img class="shot" src="lists.png" width="1280" height="687" loading="lazy" alt="The channel lists page"></a><figcaption>Demo channels</figcaption></figure>
+<p>On that page, OK turns a list on or off, and <strong>All lists</strong> does the same for all of them. Hold OK on a list to change or remove it.</p>
+<p>Typing with a remote is slow. The Google TV app on a phone can act as the TV's keyboard.</p>
+<h3 id="which-list-should-i-use">Which list should I use?</h3>
+<p>Use lists you have the right to watch where you live. Your TV or internet provider may give you one.</p>
+<p>If you are new to this, <a href="https://github.com/iptv-org/iptv">iptv-org</a> is a well-known community list of publicly available streams. It is a separate project with no link to TappyTV. Please read its page first, including its legal section, and decide if it suits you. Its address is:</p>
+<pre><code>https://iptv-org.github.io/iptv/index.m3u
+</code></pre>
+<h2 id="how-to-use-it">How to use it</h2>
+<h3 id="watch-a-channel">Watch a channel</h3>
+<p>Pick a category on the left, press ▶ to reach the channels, and press OK. While watching, ▲ and ▼ change the channel, and ◀ opens the channel list.</p>
+<figure><a class="zoom" href="watching.jpg"><img class="shot" src="watching.jpg" width="1280" height="720" loading="lazy" alt="The bar over the video"></a><figcaption>Demo channels</figcaption></figure>
+<p>The bar shows the picture quality and how many seconds are buffered.</p>
+<h3 id="save-a-favorite">Save a favorite</h3>
+<p>Hold OK on a channel. Hold OK again to remove it.</p>
+<h3 id="find-a-channel-by-name">Find a channel by name</h3>
+<p>Choose <strong>Search</strong> on the left, press OK, and type.</p>
+<h3 id="see-one-country-only">See one country only</h3>
+<ol>
+<li>Open <strong>All channels</strong>, or any category.</li>
+<li>Choose <strong>All countries</strong> at the top right.</li>
+<li>Type a few letters, then pick the country.</li>
+</ol>
+<figure><a class="zoom" href="country.png"><img class="shot" src="country.png" width="1280" height="687" loading="lazy" alt="Searching for a country"></a><figcaption>Demo channels</figcaption></figure>
+<p>The counts on the left now cover that country only. The filter stays until you press <strong>Clear</strong>.</p>
+<figure><a class="zoom" href="filtered.png"><img class="shot" src="filtered.png" width="1280" height="687" loading="lazy" alt="Only Japanese channels"></a><figcaption>Demo channels</figcaption></figure>
+<h3 id="see-what-is-on-now">See what is on now</h3>
+<p>Channels with TV guide data show "Now:" and the show's name. This works when your list names a TV guide.</p>
+<h2 id="remote-buttons">Remote buttons</h2>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>In the lists</th>
+<th>While watching</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OK</td>
+<td>Play</td>
+<td>Show or hide the bar</td>
+</tr>
+<tr>
+<td>Hold OK</td>
+<td>Add or remove a favorite</td>
+<td>Add or remove a favorite</td>
+</tr>
+<tr>
+<td>▲ ▼</td>
+<td>Move</td>
+<td>Change channel</td>
+</tr>
+<tr>
+<td>◀</td>
+<td>Go to the menu</td>
+<td>Open the channel list</td>
+</tr>
+<tr>
+<td>Back</td>
+<td>Top of the list, then menu, then Favorites, then leave</td>
+<td>Return to the list</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="problems">Problems</h2>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>What you see</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The picture stops often</td>
+<td>The source is sending too slowly. Try another channel, or another copy of the same one.</td>
+</tr>
+<tr>
+<td>"This channel looks locked to…"</td>
+<td>The channel only answers in that country. Use a VPN for that country or try another channel.</td>
+</tr>
+<tr>
+<td>"This channel is not answering"</td>
+<td>Press OK to try again. Many public channels come and go.</td>
+</tr>
+<tr>
+<td>A channel disappeared</td>
+<td>It failed on three separate days and moved to <strong>Not answering</strong> at the bottom of the menu. It returns when it answers again.</td>
+</tr>
+<tr>
+<td>"No channels loaded"</td>
+<td>Check the internet connection, then press <strong>Try again</strong>.</td>
+</tr>
+<tr>
+<td>"Did not load" beside a list</td>
+<td>Hold OK on the list and check its address. Some lists need <code>http://</code> typed first.</td>
+</tr>
+<tr>
+<td>"Too big for a TV" beside a list</td>
+<td>The list is over 24 MB. Ask its provider for a smaller one.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="privacy">Privacy</h2>
+<p>TappyTV sends nothing about you to its makers. It does connect to other servers, and each one sees your IP address:</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Server</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The address of each channel list you turned on</td>
+<td>Twice a day, and again after a failed try</td>
+</tr>
+<tr>
+<td>The TV guides named in a list (up to 5)</td>
+<td>Once a day, and again after a failed try</td>
+</tr>
+<tr>
+<td>Channel logo hosts</td>
+<td>When a logo is on screen</td>
+</tr>
+<tr>
+<td>The channel you play</td>
+<td>While you watch</td>
+</tr>
+<tr>
+<td>Public channels in your lists (addresses ending in <code>.m3u8</code>)</td>
+<td>About once a week, to check that each still answers</td>
+</tr>
+</tbody>
+</table></div>
+<p>The weekly check asks for small text files, never video. It runs in short turns while the TV is awake, pauses while anything plays, and never contacts devices on your home network. Lists from the internet cannot send the app to your home devices for guides or logos either. Only a list that is itself on your home network can do that. It leaves out lists whose address holds a username, password or token. Your lists and their addresses stay on the TV, and in your own Android backup if that is on. To build without the weekly check, remove <code>Checker.schedule(this);</code> from <code>MainActivity.java</code>.</p>
+<h2 id="build">Build</h2>
+<p>You need JDK 17 and the Android SDK (platform 36).</p>
+<pre><code>./gradlew testReleaseUnitTest assembleRelease
+</code></pre>
+<p>The app lands in <code>app/build/outputs/apk/release/</code>, signed with your debug key.</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>To change</th>
+<th>Edit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A starting list for your own TV</td>
+<td>Add <code>starter.url</code> and <code>starter.name</code> to <code>local.properties</code>, then build with <code>-Plocal</code>. This build uses the debug key.</td>
+</tr>
+<tr>
+<td>The signing key</td>
+<td>Add <code>signing.file=&lt;path&gt;</code> to <code>local.properties</code>. That file needs <code>storeFile</code>, <code>storePassword</code>, <code>keyAlias</code> and <code>keyPassword</code>.</td>
+</tr>
+<tr>
+<td>The icon and cat poses</td>
+<td>The pictures in <code>art/</code>, then run <code>python3 make-art.py</code> (needs Pillow)</td>
+</tr>
+<tr>
+<td>Tappy's pixel lettering</td>
+<td>The squares in <code>make-font.py</code>, then run it (needs fontTools)</td>
+</tr>
+<tr>
+<td>This guide</td>
+<td><code>TECHNICAL.md</code>, then run <code>python3 make-docs.py</code> (needs Markdown) to refresh the web page</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="faq">FAQ</h2>
+<p><strong>Is TappyTV free?</strong><br>
+Yes. There is no paid version, no trial and no ads. The code is open, so anyone can read or change it.</p>
+<p><strong>Does it come with channels?</strong><br>
+No. You add the channel lists you want. <a href="#add-channels">Here is how</a>.</p>
+<p><strong>Is it legal?</strong><br>
+TappyTV is a player, like a web browser for TV streams. What you may watch depends on the list you add and the rules where you live. Please use lists you have the right to watch.</p>
+<p><strong>Can I add more than one list?</strong><br>
+Yes. Give each list a name, and turn on all of them or only a few. A stream that is in two lists shows once.</p>
+<p><strong>Why does a channel say it is locked to a country?</strong><br>
+Its owner only shows it there. Please use a VPN for that country or try another channel.</p>
+<p><strong>Why does a channel stop, or not play at all?</strong><br>
+Most often the channel's own server is slow or has gone away. TappyTV keeps up to 30 seconds ready, which covers short gaps. It cannot speed up a server that sends too slowly. Try another channel, or another copy of the same one.</p>
+<p><strong>How much internet data does it use?</strong><br>
+It depends on the channel. A 1080p channel often uses about 2 to 3 GB an hour. The weekly channel check is small, because it reads short text files and never video.</p>
+<p><strong>Will the weekly check slow my TV down?</strong><br>
+It is built not to. It looks at a few channels at a time in the background, and it pauses while anything is playing.</p>
+<p><strong>Can it record, or show a full TV guide?</strong><br>
+No. It shows what is on now for the channels that have guide data, and nothing more. Small is the point.</p>
+<p><strong>Does it work on a Fire TV, a phone or a tablet?</strong><br>
+It is made for Android TV and a remote control. It has not been tried on a Fire TV. It can be installed on a phone, but it was not designed for touch.</p>
+<p><strong>Why does my TV warn me about installing it?</strong><br>
+Android warns about every app that does not come from its own store. Download TappyTV only from this project's GitHub page.</p>
+<p><strong>How do I update it?</strong><br>
+TappyTV does not update itself. Download the new APK and install it over the old one. Your lists and favorites stay. Version 1.4.0 had no lists of its own, so add one after updating from it.</p>
+<p><strong>How do I remove it?</strong><br>
+Uninstall it like any other app, in the TV's settings. Your lists and favorites are removed with it.</p>
+<p><strong>A channel is missing or wrong. Who do I tell?</strong><br>
+Tell the people who look after that list. For a problem with the app itself, <a href="https://github.com/tylerdurden4285/TappyTV/issues">open an issue here</a>.</p>
+<h2 id="license">License</h2>
+<p>Copyright (C) 2027 tylerdurden4285. The code is under the <a href="https://github.com/tylerdurden4285/TappyTV/blob/main/LICENSE">GNU General Public License v3.0</a> and comes with no warranty. The app includes the FFmpeg decoder built by <a href="https://github.com/jellyfin/jellyfin-androidx-media/tree/v1.9.0%2B1">Jellyfin</a>, also GPL-3.0, and <a href="https://github.com/tylerdurden4285/TappyTV/releases/download/v1.5.0/ffmpeg-decoder-1.9.0%2B1-source.tar.xz">its source code is here</a>. The other libraries and their licenses are in <a href="https://github.com/tylerdurden4285/TappyTV/blob/main/licenses/THIRD_PARTY_NOTICES.txt">THIRD_PARTY_NOTICES.txt</a>.</p>
+<p>Tappy the cat (<code>art/</code> and the pictures made from it) is not covered by the GPL. Please use your own mascot in a changed version.</p>
+<p>TappyTV hosts no video, comes with no channels, and is not affiliated with any channel list. The channels in the screenshots are made up. The video in them is <a href="https://peach.blender.org">Big Buck Bunny</a>, (c) 2008 Blender Foundation, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</p>
+</main>
+<footer><p>TappyTV is free software under the GPL-3.0. It hosts no video, comes with no channels, and is not affiliated with any channel list. The channels in the demo and the pictures are made up. The video is <a href="https://peach.blender.org">Big Buck Bunny</a>, © 2008 Blender Foundation, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, cut into short loops.</p></footer>
+<dialog id="big" closedby="any" aria-label="Screenshot, demo channels"><figure><img src="home.png" alt=""><figcaption>Demo channels</figcaption></figure><form method="dialog"><button aria-label="Close">×</button></form></dialog>
+<script>
+const big = document.getElementById('big');
+for (const a of document.querySelectorAll('.zoom')) a.addEventListener('click', e => {
+  if (!big.showModal || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault();
+  const from = a.querySelector('img'), to = big.querySelector('img');
+  to.src = from.src; to.alt = from.alt;
+  big.showModal();
+});
+big.addEventListener('click', e => { if (e.target === big) big.close(); });
+</script>
+</body>
+</html>

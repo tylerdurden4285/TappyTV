@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TappyTV technical guide</title>
+<meta name="description" content="How to install TappyTV, add channel lists, use the remote, fix problems and build it yourself.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#17100C">
+<meta property="og:type" content="website">
+<meta property="og:title" content="TappyTV technical guide">
+<meta property="og:description" content="Your own channel lists, and a cat. No account, no ads, no tracking.">
+<meta property="og:url" content="https://tylerdurden4285.github.io/TappyTV/technical.html">
+<meta property="og:image" content="https://tylerdurden4285.github.io/TappyTV/home.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="tappy.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="name" href="./"><img class="pixel" src="tappy.png" width="276" height="264" alt=""><img src="wordmark.png" style="width:123px;height:18px" width="246" height="36" alt="TappyTV"></a>
+  <a href="https://github.com/tylerdurden4285/TappyTV">GitHub</a>
+</header>
+<main class="guide">
+<!-- guide -->
+</main>
+<footer><p>TappyTV is free software under the GPL-3.0. It hosts no video, comes with no channels, and is not affiliated with any channel list. The channels in the demo and the pictures are made up. The video is <a href="https://peach.blender.org">Big Buck Bunny</a>, © 2008 Blender Foundation, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, cut into short loops.</p></footer>
+<dialog id="big" closedby="any" aria-label="Screenshot, demo channels"><figure><img src="home.png" alt=""><figcaption>Demo channels</figcaption></figure><form method="dialog"><button aria-label="Close">×</button></form></dialog>
+<script>
+const big = document.getElementById('big');
+for (const a of document.querySelectorAll('.zoom')) a.addEventListener('click', e => {
+  if (!big.showModal || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault();
+  const from = a.querySelector('img'), to = big.querySelector('img');
+  to.src = from.src; to.alt = from.alt;
+  big.showModal();
+});
+big.addEventListener('click', e => { if (e.target === big) big.close(); });
+</script>
+</body>
+</html>
